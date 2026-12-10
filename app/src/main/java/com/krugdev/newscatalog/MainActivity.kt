@@ -1,9 +1,13 @@
+@file:OptIn(ExperimentalMaterial3Api::class)
+
 package com.krugdev.newscatalog
 
 import android.os.Bundle
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
@@ -79,9 +83,21 @@ private fun FeedList(vm: AppViewModel, modifier: Modifier = Modifier) {
 
 @Composable
 private fun Catalog(modifier: Modifier = Modifier) {
+    val filters = listOf("Все", "Новинки", "Со скидкой", "Хиты")
+    var selected by remember { mutableStateOf("Все") }
+    val products = listOf("Набор «Утро»", "Кофе премиум", "Чай лимитированный")
     Column(modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text("Каталог", style = MaterialTheme.typography.headlineSmall)
-        Text("Фильтры и карточки товаров — слой UI отделён от ViewModel.")
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            filters.forEach { f ->
+                FilterChip(selected = selected == f, onClick = { selected = f }, label = { Text(f) })
+            }
+        }
+        products.forEach { name ->
+            ElevatedCard(Modifier.fillMaxWidth()) {
+                Text(name, Modifier.padding(12.dp), style = MaterialTheme.typography.titleMedium)
+            }
+        }
     }
 }
 
